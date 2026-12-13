@@ -1,0 +1,206 @@
+<!DOCTYPE html><html><body>viewBox="0 0 420 340" width="420" height="340" xmlns="http://w3.org">
+  <style>
+    /* Плавная смена атмосферы фона от тёплого розового к прохладному грустному */
+    .bg {
+      animation: bg-mood 10s ease-in-out infinite;
+    }
+    @keyframes bg-mood {
+      0%, 42% { fill: #fff1f2; }
+      55%, 92% { fill: #e2e8f0; }
+      100% { fill: #fff1f2; }
+    }
+
+    /* Движение парня (прижимается -> отходит вправо) */
+    .guy-group {
+      animation: guy-scene 10s ease-in-out infinite;
+      transform-origin: 245px 340px;
+    }
+    @keyframes guy-scene {
+      0%, 40% { transform: translateX(0px) rotate(-1deg); }
+      20% { transform: translateX(-4px) rotate(-2deg); }
+      55%, 90% { transform: translateX(34px) rotate(1.5deg); }
+      100% { transform: translateX(0px) rotate(-1deg); }
+    }
+
+    /* Движение девушки (прижимается -> отходит влево) */
+    .girl-group {
+      animation: girl-scene 10s ease-in-out infinite;
+      transform-origin: 175px 340px;
+    }
+    @keyframes girl-scene {
+      0%, 40% { transform: translateX(0px) rotate(1deg); }
+      20% { transform: translateX(4px) rotate(2deg); }
+      55%, 90% { transform: translateX(-34px) rotate(-1.5deg); }
+      100% { transform: translateX(0px) rotate(1deg); }
+    }
+
+    /* Видимость обнимающих рук (исчезают при расставании) */
+    .hug-arm {
+      animation: arm-fade 10s ease-in-out infinite;
+    }
+    @keyframes arm-fade {
+      0%, 42% { opacity: 1; }
+      50%, 92% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Сердечки (только во время объятий) */
+    .hearts-layer {
+      animation: hearts-vis 10s ease-in-out infinite;
+    }
+    @keyframes hearts-vis {
+      0%, 40% { opacity: 1; }
+      48%, 94% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .heart {
+      fill: #f43f5e;
+      animation: float-heart 2.6s ease-in infinite;
+    }
+    .h2 { animation-delay: 0.8s; }
+    .h3 { animation-delay: 1.6s; }
+    @keyframes float-heart {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+    }
+
+    /* Эмоции при расставании: дрожащие брови и слёзы */
+    .sad-layer {
+      animation: sad-vis 10s ease-in-out infinite;
+    }
+    .happy-layer {
+      animation: happy-vis 10s ease-in-out infinite;
+    }
+    @keyframes sad-vis {
+      0%, 46% { opacity: 0; }
+      54%, 92% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes happy-vis {
+      0%, 44% { opacity: 1; }
+      52%, 92% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Дрожь бровей */
+    .tremble-brow {
+      animation: brow-shake 0.18s linear infinite;
+    }
+    @keyframes brow-shake {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(1.6px); }
+    }
+
+    /* Падающие слёзы */
+    .tear {
+      fill: #38bdf8;
+      animation: tear-drop 1.4s ease-in infinite;
+    }
+    .t2 { animation-delay: 0.6s; }
+    @keyframes tear-drop {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(38px) scale(1.1); opacity: 0; }
+    }
+  </style>
+
+  <!-- Фон -->
+  <rect class="bg" width="420" height="340" rx="16" />
+
+  <!-- ВЫСОКИЙ КРУПНЫЙ ПАРЕНЬ (справа) -->
+  <g class="guy-group">
+    <!-- Брюки -->
+    <rect x="218" y="265" width="78" height="80" rx="18" fill="#1e293b" />
+    <!-- Широкий крупный торс -->
+    <path d="M206 135 C206 105 304 105 304 135 L298 275 L212 275 Z" fill="#3b82f6" />
+    <!-- Шея -->
+    <rect x="242" y="88" width="24" height="32" rx="10" fill="#ffe4c4" />
+    <!-- Голова в стиле аниме -->
+    <path d="M225 65 C225 36 283 36 283 65 C283 86 266 100 254 102 C242 100 225 86 225 65 Z" fill="#ffe4c4" />
+    <!-- Тёмные аниме-волосы с чёлкой -->
+    <path d="M222 68 C220 32 288 32 286 68 L278 55 L268 68 L256 52 L244 69 L233 55 Z" fill="#27272a" />
+
+    <!-- Счастливое лицо (объятия) -->
+    <g class="happy-layer">
+      <ellipse cx="236" cy="80" rx="5" ry="3" fill="#fda4af" opacity="0.65" />
+      <path d="M233 74 Q239 69 245 74" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M238 86 Q244 91 250 86" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Грустное лицо (расставание) -->
+    <g class="sad-layer">
+      <g class="tremble-brow">
+        <path d="M231 66 L244 61" stroke="#27272a" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M261 61 L274 66" stroke="#27272a" stroke-width="2.4" stroke-linecap="round" />
+      </g>
+      <ellipse cx="238" cy="74" rx="4" ry="5" fill="#1e293b" />
+      <circle cx="237" cy="72" r="1.5" fill="#ffffff" />
+      <ellipse cx="266" cy="74" rx="4" ry="5" fill="#1e293b" />
+      <circle cx="265" cy="72" r="1.5" fill="#ffffff" />
+      <path d="M233 78 Q238 81 243 78" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path class="tear" d="M235 80 C235 80 232 86 235 89 C238 86 235 80 235 80 Z" />
+      <path class="tear t2" d="M268 80 C268 80 265 86 268 89 C271 86 268 80 268 80 Z" />
+      <path d="M245 91 Q252 86 259 91" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- РУСАЯ ДЛИННОВОЛОСАЯ ДЕВУШКА В ДЖИНСАХ (слева) -->
+  <g class="girl-group">
+    <!-- Длинные русые волосы (задний слой) -->
+    <path d="M126 115 C112 180 115 260 125 320 L198 320 C208 260 208 180 196 115 Z" fill="#b08968" />
+    <path d="M132 125 C122 185 124 255 132 315 L150 315 C144 255 144 185 148 125 Z" fill="#9c6644" opacity="0.45" />
+    <!-- Джинсы с ремнём и карманами -->
+    <path d="M142 242 L202 242 L206 340 L138 340 Z" fill="#2563eb" />
+    <rect x="141" y="240" width="62" height="10" rx="3" fill="#1e3a8a" />
+    <rect x="167" y="239" width="10" height="12" rx="2" fill="#fbbf24" />
+    <line x1="172" y1="268" x2="172" y2="340" stroke="#1d4ed8" stroke-width="2.5" />
+    <path d="M147 258 L162 258 L162 273 Q154.5 278 147 273 Z" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="3 2" />
+    <!-- Кофта девушки -->
+    <path d="M140 156 C140 138 202 138 202 156 L202 244 L142 244 Z" fill="#fb7185" />
+    <!-- Рука девушки, обнимающая парня -->
+    <path class="hug-arm" d="M170 176 Q208 188 250 178" stroke="#fb7185" stroke-width="18" stroke-linecap="round" fill="none" />
+    <circle class="hug-arm" cx="253" cy="177" r="8" fill="#ffe4c4" />
+    <!-- Голова девушки -->
+    <path d="M146 112 C146 84 198 84 198 112 C198 131 183 144 172 146 C161 144 146 131 146 112 Z" fill="#ffe4c4" />
+    <!-- Русая чёлка и боковые пряди -->
+    <path d="M143 114 C143 80 201 80 201 114 L191 98 L180 112 L171 96 L160 113 L150 99 Z" fill="#b08968" />
+    <path d="M144 108 C136 168 138 245 146 315 L160 315 C155 245 154 168 157 112 Z" fill="#b08968" />
+
+    <!-- Счастливое лицо девушки -->
+    <g class="happy-layer">
+      <ellipse cx="186" cy="124" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.7" />
+      <path d="M178 118 Q184 113 190 118" stroke="#1e293b" stroke-width="2.4" fill="none" stroke-linecap="round" />
+      <path d="M176 129 Q182 134 188 129" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- Грустное лицо девушки -->
+    <g class="sad-layer">
+      <g class="tremble-brow">
+        <path d="M154 111 L166 106" stroke="#7f5539" stroke-width="2.3" stroke-linecap="round" />
+        <path d="M180 106 L192 111" stroke="#7f5539" stroke-width="2.3" stroke-linecap="round" />
+      </g>
+      <ellipse cx="161" cy="119" rx="4.2" ry="5.5" fill="#1e293b" />
+      <circle cx="159.5" cy="117" r="1.8" fill="#ffffff" />
+      <ellipse cx="185" cy="119" rx="4.2" ry="5.5" fill="#1e293b" />
+      <circle cx="183.5" cy="117" r="1.8" fill="#ffffff" />
+      <path d="M156 124 Q161 127 166 124" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path d="M180 124 Q185 127 190 124" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+      <path class="tear" d="M158 126 C158 126 155 132 158 135 C161 132 158 126 158 126 Z" />
+      <path class="tear t2" d="M188 126 C188 126 185 132 188 135 C191 132 188 126 188 126 Z" />
+      <path d="M167 135 Q173 130 179 135" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Крупная рука парня поверх девушки -->
+  <g class="guy-group hug-arm">
+    <path d="M272 136 Q225 158 158 170" stroke="#3b82f6" stroke-width="22" stroke-linecap="round" fill="none" />
+    <circle cx="154" cy="171" r="9.5" fill="#ffe4c4" />
+  </g>
+
+  <!-- Сердечки во время объятий -->
+  <g class="hearts-layer">
+    <path class="heart h1" d="M210 82 C210 75 200 75 200 82 C200 89 210 96 210 96 C210 96 220 89 220 82 C220 75 210 75 210 82 Z" />
+    <path class="heart h2" d="M145 96 C145 90 136 90 136 96 C136 102 145 108 145 108 C145 108 154 102 154 96 C154 90 145 90 145 96 Z" />
+    <path class="heart h3" d="M285 92 C285 86 276 86 276 92 C276 98 285 104 285 104 C285 104 294 98 294 92 C294 86 285 86 285 92 Z" />
+  </g></body></html>
